@@ -18,8 +18,15 @@ The Job item. Each item contains these hash keys:
 * **state** `string` state.
 * **itemData** `string` JSON serialized the job item data object, (as defined in `JobItem` constructor).
 
-## kickq:state:[state]
+## kickq:queues:[job name]
 
 **Type**: `List`
 
-A list of job ids for each supported state.
+Each Job Name has its own *queue*. These queues are used to maintain FIFO processing of jobs. The queues are state agnostic and no attempt will be made to remove jobs from the queue that have been canceled, deleted or whatnot. It is the responsibility of the consumer of this list to figure out how the job should be handled once popped.
+
+
+## kickq:scheduled
+
+**Type**: `Sorted Set`
+
+All delayed, ghost and scheduled jobs will be stored in this key. The scheduled time will be used as range and the value of the set item is the job item id.
