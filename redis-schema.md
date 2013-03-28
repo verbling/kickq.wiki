@@ -13,7 +13,8 @@ The Job item. Each item contains these hash keys:
 
 * **id** `string` The id.
 * **name** `string` The name of the job.
-* **created_at** `number` JS timestamp.
+* **createTime** `number` JS timestamp.
+* **updateTime** `number` JS timestamp.
 * **state** `string` state.
 * **itemData** `string` JSON serialized the job item data object, (as defined in `JobItem` constructor).
 
