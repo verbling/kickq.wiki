@@ -1,5 +1,5 @@
 
-## kickq:queues:[job name]
+## kickq:queue:[job name]
 
 **Type**: `String`
 

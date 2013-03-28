@@ -18,7 +18,7 @@ The Job item. Each item contains these hash keys:
 * **state** `string` state.
 * **itemData** `string` JSON serialized the job item data object, (as defined in `JobItem` constructor).
 
-## kickq:queues:[job name]
+## kickq:queue:[job name]
 
 **Type**: `List`
 
