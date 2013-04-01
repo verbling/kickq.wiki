@@ -5,7 +5,7 @@ This is the schema of how Kickq stores data on Redis. Each Header represents a k
 
 A single key record to use for getting unique job ids.
 
-## kickq:job:[id]
+## kickq:job:[job id]
 
 **Type**: `Hash`
 
@@ -22,11 +22,23 @@ The Job item. Each item contains these hash keys:
 
 **Type**: `List`
 
-Each Job Name has its own *queue*. These queues are used to maintain FIFO processing of jobs. The queues are state agnostic and no attempt will be made to remove jobs from the queue that have been canceled, deleted or whatnot. It is the responsibility of the consumer of this list to figure out how the job should be handled once popped.
+Each *Job Name* has its own *queue*. Here is a sample data dump using `redis-cli`:
 
+```shell
+redis > LRANGE "kickq:queue:send emails" 0 -1
+1) "46"
+2) "68"
+3) "79"
+4) "99"
+
+redis > LRANGE "kickq:queue:convert videos" 0 -1
+1) "12"
+2) "65"
+```
+These queues are used to maintain FIFO processing of jobs on a per *Job Name* basis. The queues are job-state agnostic. What this means is a Job may eventually get canceled or removed, if that state-changing event occurs, there will be no attempt to remove the job ids from the queue. The state of each job in the queue, will be determined when each job is popped.
 
 ## kickq:scheduled
 
-**Type**: `Sorted Set`
+**Type**: `Sorted Set` **Range**: `timestamp` Scheduled time
 
 All delayed, ghost and scheduled jobs will be stored in this key. The scheduled time will be used as range and the value of the set item is the job item id.
