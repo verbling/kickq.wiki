@@ -43,7 +43,7 @@ These queues are used to maintain FIFO processing of jobs on a per *Job Name* ba
 
 All delayed, ghost and scheduled jobs will be stored in this key. The range of the set will be a js timestamp. This timestamp will represent the time this job has to move to the process queue.
 
-## kickq:schedule-nuke:[ job id ]
+## kickq:scheduled-nuke
 
 **Type**: `Sorted Set` **score**: `timestamp` Scheduled time **member**: [job id]
 
