@@ -20,7 +20,7 @@ The Job item. Each item contains these hash keys:
 
 ## kickq:queue:[ job name ]
 
-**Type**: `List`
+**Type**: `List` **member**: [job id]
 
 Each *Job Name* has its own *queue*. Here is a sample data dump using `redis-cli`:
 
