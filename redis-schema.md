@@ -37,10 +37,15 @@ redis > LRANGE "kickq:queue:convert videos" 0 -1
 ```
 These queues are used to maintain FIFO processing of jobs on a per *Job Name* basis. The queues are job-state agnostic. What this means is a Job may eventually get canceled or removed, if that state-changing event occurs, there will be no attempt to remove the job ids from the queue. The state of each job in the queue, will be determined when each job is popped.
 
+## kickq:time-index
+**Type**: `Sorted Set` **score**: `timestamp` Create time **member**: [job id]
+
+An index of job items by creation time.
+
 ## kickq:state:[state]
 **Type**: `Set` **member**: [job id]
 
-Each state contains a set of jobIds.
+Each state contains a set of jobIds. Essential this is an index of job items by state.
 
 
 ## kickq:scheduled
