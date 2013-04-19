@@ -50,9 +50,9 @@ The event callback will contain an Object literal with the following structure:
 
   // jobStats measure only the jobs created during the period.
   jobStats: {
-    new: 0,
-    queued: 0,
+    created: 0,
     processed: 0,
+    success: 0,
     failed: 0,
     ghosts: 0,
     avgProcessingTime: 0.0
@@ -62,9 +62,9 @@ The event callback will contain an Object literal with the following structure:
     "a job": {
 
       // the same object struct as "jobStats"
-      new: 0,
-      queued: 0,
+      created: 0,
       processed: 0,
+      success: 0,
       failed: 0,
       ghosts: 0,
       avgProcessingTime: 0.0
