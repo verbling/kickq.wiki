@@ -74,7 +74,34 @@ The event callback will contain an Object literal with the following structure:
 ```
 ## Metrics Events
 
-Typical events to use for metrics, triggered thoughout the whole lifetime of a job.
+Typical events to use for metrics, triggered throughout the lifetime of a job.
+
+There are a number of event types, all of them have the same callback signature:
+
+```js
+kickq.metrics.on('metrics', function(eventType, jobId, data){});
+```
+* **eventType** **{string}** The name of the event.
+* **jobId** **{string}** The job id that created the event.
+* **data** **{Object}** Object literal containing extra information based on the event type.
+
+### Metrics Configuration
+
+Using `kickq.config(key, value)` metrics can be configured with the following options:
+
+#### Option :: `metricsJobItem`
+
+**Type**: `boolean` **Default**: `true`
+
+Always include a full [Job Item][JobItem] in the `data` Object literal using the key `job`. Remove this options if you only care about aggregating stats and don't need the cost of fetching the [Job Item][JobItem] record.
+
+
+### Event Types
+
+#### Event `metrics-create`
+
+
+
 
 ## Notes
 
