@@ -45,7 +45,7 @@ An index of job items by creation time.
 ## kickq:state:[state]
 **Type**: `Set` **member**: [job id]
 
-Each state contains a set of jobIds. Essential this is an index of job items by state.
+An index of job items by state. Each state contains a set of job ids.
 
 
 ## kickq:scheduled
