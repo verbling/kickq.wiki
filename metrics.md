@@ -2,16 +2,76 @@ Kickq does not store any metrics or stats. This is by design, kickq focuses on b
 
 ## Vital Biometric Events
 
-These type of events inform you about the health of the system as a whole. Given a configurable timeframe, kickq will periodically emit metrics about the following vitals:
+These type of events inform you about the health of the system as a whole. Given a configurable period, kickq will emit events about the following vitals:
 
 * Average processing time. (per job and total)
-* Database error count
+* Errors occured.
 * New Jobs created.
 * Jobs queued to be processed. (per job and total)
 * Jobs completed successfully.
 * Jobs completed with error.
 * Jobs timing out and becoming ghosts.
 
+### The API
+
+```js
+kickq.metrics.on('vitals', callback);
+```
+
+Configure the period using the `vitalsPeriod` option, default is `300000` ms (5 minutes):
+
+```js
+kickq.config('vitalsPeriod', 60000); // emit event every 1 minute
+```
+
+#### Vitals Data Object
+
+The event callback will contain an Object literal with the following structure:
+
+```js
+{
+  time: 1364226587925, // {number} JS timestamp.
+  period: 300000, // {number} the period in ms.
+  errors: {
+    db: 0, // {number} database error count
+    app: 0 // {number} kickq application errors
+  },
+
+  // states measure all jobs
+  states: {
+    queued: 0,
+    delayed: 0,
+    processing: 0,
+    retry: 0,
+    ghost: 0,
+    success: 0,
+    fail: 0
+  },
+
+  // jobStats measure only the jobs created during the period.
+  jobStats: {
+    new: 0,
+    queued: 0,
+    processed: 0,
+    failed: 0,
+    ghosts: 0,
+    avgProcessingTime: 0.0
+  },
+  jobQueues: {
+    // The Job's name as key
+    "a job": {
+
+      // the same object struct as "jobStats"
+      new: 0,
+      queued: 0,
+      processed: 0,
+      failed: 0,
+      ghosts: 0,
+      avgProcessingTime: 0.0
+    }
+  }
+}
+```
 ## Metrics Events
 
 Typical events to use for metrics, triggered thoughout the whole lifetime of a job.
