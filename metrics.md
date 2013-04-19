@@ -12,6 +12,10 @@ These type of events inform you about the health of the system as a whole. Given
 * Jobs completed with error.
 * Jobs timing out and becoming ghosts.
 
+## Metrics Events
+
+Typical events to use for metrics, triggered thoughout the whole lifetime of a job.
+
 ## Notes
 
 Redis Namespace: `kickq:metrics:`
