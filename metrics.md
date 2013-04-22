@@ -3,7 +3,7 @@ Kickq does not store any metrics or stats. This is by design, kickq focuses on b
 
 ## Metrics Methods
 
-### kickq.metrics.queues(cb)
+### kickq.metrics.queues
 
 Provides an Object Literal with information about how many Job Items exist per queue. This method can be consumed either by a callback or as a promise.
 
