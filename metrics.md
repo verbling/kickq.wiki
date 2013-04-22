@@ -17,6 +17,13 @@ These type of events inform you about the health of the system as a whole. Given
 ```js
 kickq.metrics.on('vitals', callback);
 ```
+### Metrics Configuration
+
+Using `kickq.config(key, value)` metrics can be configured with the following options:
+
+#### Option :: `vitalsPeriod`
+
+**Type**: `number` **Default**: `300000` milliseconds (5 minutes)
 
 Configure the period using the `vitalsPeriod` option, default is `300000` ms (5 minutes):
 
@@ -83,16 +90,6 @@ kickq.metrics.on('metrics', function(eventType, jobItem){});
 ```
 * **eventType** **{string}** The name of the event.
 * **jobItem** **{kickq.JobItem}** The job item that triggered the event.
-
-### Metrics Configuration
-
-Using `kickq.config(key, value)` metrics can be configured with the following options:
-
-#### Option :: `????`
-
-**Type**: `boolean` **Default**: `true`
-
-bah
 
 ### Event Types
 
