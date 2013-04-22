@@ -98,9 +98,10 @@ Always include a full [Job Item][JobItem] in the `data` Object literal using the
 
 ### Event Types
 
-* `create` A new job is created.
-* `processed` A job completed processing (any outcome).
-*
+* `create` A new job has been created.
+* `queued` A job has been queued for processing.
+* `success` A job completed successfully.
+* `fail` A job completed but has failed.
 
 
 ## Notes
