@@ -1,82 +1,29 @@
-Kickq does not store any metrics or stats. This is by design, kickq focuses on being a robust job queueing system. However Kickq does emit the total of information you will ever need to generate your own metrics, stats and charts. The metric events emitted are split into two major sections, *vital biometrics* and *metric events*.
 
-## Vital Biometric Events
+Kickq does not store any metrics or stats. This is by design, kickq focuses on being a robust job queueing system. However Kickq does emit the total of information you will ever need to generate your own metrics, stats and charts.
 
-These type of events inform you about the health of the system as a whole. Given a configurable period, kickq will emit events about the following vitals:
+## Metrics Methods
 
-* Average processing time. (per job and total)
-* Errors occured.
-* New Jobs created.
-* Jobs queued to be processed. (per job and total)
-* Jobs completed successfully.
-* Jobs completed with error.
-* Jobs timing out and becoming ghosts.
+### kickq.metrics.queues(cb)
 
-### The API
+Provides an Object Literal with information about how many Job Items exist per queue. This method can be consumed either by a callback or as a promise.
 
 ```js
-kickq.metrics.on('vitals', callback);
-```
-### Metrics Configuration
+kickq.metrics.queues(function(err, queues){});
 
-Using `kickq.config(key, value)` metrics can be configured with the following options:
-
-#### Option :: `vitalsPeriod`
-
-**Type**: `number` **Default**: `300000` milliseconds (5 minutes)
-
-Configure the period using the `vitalsPeriod` option, default is `300000` ms (5 minutes):
-
-```js
-kickq.config('vitalsPeriod', 60000); // emit event every 1 minute
+kickq.metrics.queues.then(fnOk, fnFail);
 ```
 
-#### Vitals Data Object
-
-The event callback will contain an Object literal with the following structure:
+The Queues Object returned contains the following keys, all values are numerical representinc Job Item count.
 
 ```js
-{
-  time: 1364226587925, // {number} JS timestamp.
-  period: 300000, // {number} the period in ms.
-  errors: {
-    db: 0, // {number} database error count
-    app: 0 // {number} kickq application errors
-  },
-
-  // states measure all jobs
-  states: {
-    queued: 0,
-    delayed: 0,
-    processing: 0,
-    retry: 0,
-    ghost: 0,
-    success: 0,
-    fail: 0
-  },
-
-  // jobStats measure only the jobs created during the period.
-  jobStats: {
-    created: 0,
-    processed: 0,
-    success: 0,
-    failed: 0,
-    ghosts: 0,
-    avgProcessingTime: 0.0
-  },
-  jobQueues: {
-    // The Job's name as key
-    "a job": {
-
-      // the same object struct as "jobStats"
-      created: 0,
-      processed: 0,
-      success: 0,
-      failed: 0,
-      ghosts: 0,
-      avgProcessingTime: 0.0
-    }
-  }
+queues: {
+  queued: 0,
+  delayed: 0,
+  processing: 0,
+  retry: 0,
+  ghost: 0,
+  success: 0,
+  fail: 0
 }
 ```
 ## Metrics Events
@@ -100,6 +47,8 @@ kickq.metrics.on('metrics', function(eventType, jobItem){});
 * `fail` A job completed but has failed.
 
 
-## Notes
+## Metrics Libraries
 
-Redis Namespace: `kickq:metrics:`
+[Kickq Vitals][] is a library authored by the creators of Kickq. It monitors the vitals of the Kickq Queueing System in predefined intervals.
+
+[kickq vitals]: https://github.com/verbling/kickq-vitals#readme "Monitors the vitals of the Kickq Queueing System."
