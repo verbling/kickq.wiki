@@ -98,9 +98,9 @@ Always include a full [Job Item][JobItem] in the `data` Object literal using the
 
 ### Event Types
 
-#### Event `metrics-create`
-
-
+* `create` A new job is created.
+* `processed` A job completed processing (any outcome).
+*
 
 
 ## Notes
