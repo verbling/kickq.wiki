@@ -25,7 +25,7 @@ A key/value Object literal containing Job specific options. All the available co
 
 An optional callback when the operation finishes. The callback gets invoked with two arguments, `err` and `jobItem`:
 
-* `err` *{null | Error}* The error argument can null or an instance of the Error Object. Kickq provides *Error Objects* as error items and __not__ *strings*! Read more about it in the [Kickq Errors][] page.
+* `err` *{null | Kickq.Error}* The error argument can null or an instance of the Kickq.Error Object. Kickq provides *Error Objects* when an error occurs and __not__ *strings*! Read more about it in the [Kickq Errors][] page.
 * `jobItem` *{kickq.JobItem}* The Job Item is an Object Literal containing a specific structure of key/value pairs. Read more about it on the [Kickq Job Item][jobitem] page.
 
 ### The Returned Promise
@@ -188,4 +188,4 @@ when.all(createPromises).then(function(jobs){
 [when]: https://github.com/cujojs/when#readme "when.js"
 [configure-job]: Configure-Kickq
 [Kickq Errors]: Kickq-Errors
-[jobitem]: The-Kickq-Job-Item
+[jobitem]: The-Kickq-Job-Item "The Kickq Job Item Object"
