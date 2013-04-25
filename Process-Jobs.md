@@ -1,5 +1,5 @@
 
-## kickq.process(jobNames, optOptions, callback)
+## kickq.process( jobNames, optOptions, callback )
 
 The `kickq.process()` method requires two arguments, the `jobNames` a string or array of strings and `callback` a function. The `kickq.process()` method essentially kicks off a worker.
 
@@ -29,7 +29,7 @@ The `callback` argument is a reference to a function that will get invoked when 
   - `optErr` *{null | string}* If processing failed give an error description.
   - `optCallback` *{Function(err)}* An optional callback function that gets invoked after the Kickq finishes the Job Item post-process operations.
 
-> The second way to complete a job is by returning a promise that will eventually be resolved. Check out the [Promise resolving example bellow](#process-a-job-using-a-promise)
+> The second way to complete a job is by returning a promise that will eventually be resolved. Check out the [Promise resolving example bellow](https://github.com/verbling/kickq/wiki/Process-Jobs#process-a-job-using-a-promise)
 
 ### Examples
 

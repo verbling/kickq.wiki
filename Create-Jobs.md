@@ -1,5 +1,5 @@
 
-## kickq.create(jobName, optData, optOptions, optCallback)
+## kickq.create( jobName, optData, optOptions, optCallback )
 
 The `kickq.create()` method requires an argument, the `jobName` a string and accepts 3 optional arguments. It returns a [Promise/A+][promises] compatible Object (The [When.js][when] library is used).
 

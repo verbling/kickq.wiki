@@ -1,5 +1,3 @@
-## The Job Item
-
 The *Job Item* contains all the essential information of a job. It is passed on every Kickq callback. The Job Item object is dispensable, it is a clone of the actual job item instance so you can manipulate it freely.
 
 This is the breakout:
