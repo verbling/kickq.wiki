@@ -76,6 +76,8 @@ More specific options for the redis client [as defined in the redis package docs
 
 Define the master key namespace for redis, that kickq will use to store data.
 
+----
+
 ### Jobs Configuration
 
 #### Option :: `jobFlags`
@@ -154,6 +156,7 @@ How long to wait before retrying in milliseconds.
 
 TODO: accept a function as value, which returns a number.
 
+----
 
 ### Scheduler Options
 
@@ -181,6 +184,7 @@ The fuzz factor is to create some randomness in the interval so multiple workers
 
 When actually performing a db query, how far ahead to look for jobs that need to be moved to the process queue. Rule of thumb = `(schedulerInterval + schedulerFuzz) * ~15%`.
 
+----
 
 ### Logger Options
 
@@ -229,6 +233,8 @@ Save the log to file. By default **warning** or **severe** level messages are sa
 **Type**: `string` **Default**: `"./log/kickq.log"`
 
 The logging file name.
+
+----
 
 ### Advanced Options
 
