@@ -24,12 +24,12 @@ A key/value Object literal containing worker specific options. Currently there i
 The `callback` argument is a reference to a function that will get invoked when a job is ready to be processed. It gets invoked with three arguments:
 
 * `jobItem` *{kickq.JobItem}* The [Job Item Object][jobitem].
-* `data` *{\*}* Any type of data passed to the job when it was [created][create]. Note: `jobItem.data === data`.
+* `data` *{ANY}* Any type of data passed to the job when it was [created][create]. Note: `jobItem.data === data`.
 * `callback` *{Function(optErr, optCallback)}* One of the two ways to complete a job is to invoke the provided callback function. If the job was processed successfully then invoke the callback with no arguments. If the job failed invoke the callback with an error message, *string*.
   - `optErr` *{null | string}* If processing failed give an error description.
   - `optCallback` *{Function(err)}* An optional callback function that gets invoked after the Kickq finishes the Job Item post-process operations.
 
-The second way to complete a job is by returning a promise that will eventually be resolved. Check out the [Promise resolving example bellow][#process-a-job-using-a-promise]
+> The second way to complete a job is by returning a promise that will eventually be resolved. Check out the [Promise resolving example bellow](#process-a-job-using-a-promise)
 
 ### Examples
 
