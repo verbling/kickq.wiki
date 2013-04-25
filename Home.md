@@ -11,4 +11,4 @@
 * [[The Kickq Job Item]]
 * [[All Kickq Methods and Properties]]
 * [[Kickq Metrics]]
-
+* [[Kickq Logger Facility]]
