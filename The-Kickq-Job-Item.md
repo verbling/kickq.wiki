@@ -46,7 +46,7 @@ This is the breakout:
     {
       count: 1, // {number} the process count of this process item.
       startTime: 1364226587925, // {number} JS timestamp
-      processTime: 10000, // {?number} Processing timeout in ms.
+      processTimeout: 10000, // {?number} Processing timeout in ms.
       processTime: null, // {?number} Processing time in ms or null
 
       // same as job.state except states: 'new', 'delayed', 'retry'
