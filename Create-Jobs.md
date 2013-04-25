@@ -64,29 +64,26 @@ var data = {some:'stuff'};
 // this is delayed by x amount of time from scheduling time
 var opts = {delay: 1000 };
 
-kickq.create('job name', data, opts, function(err, job) {
-  // err = is something went wrong
-  // job = A job item, see bellow.
+kickq.create('job name', data, opts, function(err, jobItem) {
+  // err if not null, something went wrong
+  // jobItem A job item, see bellow.
 });
 ```
 
-Read more about the callback's argument `job` in [The Job Item](#the-job-item).
-
-All Job options marked with **✓ per job option** can be used for each job individually, [check out all the options](#configuration-options).
+Read more about the callback's argument `jobItem` in [The Job Item][jobitem].
 
 #### Create a hotjob
 
 A hotjob is a job that the initiator waits with a callback for the job completion. A timeout ensures that the callback will eventually be called.
-
 
 ```js
 /**
  * Callback when the job completes.
  * That includes failed or successfull processing.
  *
- * @param {Kickq.Job} job A response object.
+ * @param {Kickq.JobItem} job A response object.
  */
-function fnOnJobComplete(job) {};
+function fnOnJobComplete(jobItem) {};
 
 /**
  * Callback for when the job eventually fails or timeouts.
@@ -99,14 +96,12 @@ var opts = {
   hotjob: true,
   hotjobTimeout: 10000 // 10 seconds, default set via kickQ.config()
 };
-kickq.create('job name', data, opts, function(err, job, hotjobPromise) {
-  job.hotjobPromise === hotjobPromise; // same reference
+kickq.create('job name', data, opts, function(err, jobItem, hotjobPromise) {
+  jobItem.hotjobPromise === hotjobPromise; // same reference
 
   hotjobPromise.then(fnOnJobComplete, fnOnJobFailed);
 });
 ```
-Read more about the callback's argument `job` in [The Job Item](#the-job-item).
-
 
 #### Set hotjob Flag on Job Types
 
@@ -160,8 +155,8 @@ var createPromise = kickq.create('job name');
 
 createPromise.then(handleResolve, handleFail);
 
-function handleResolve(job) {
-  console.log(job.id);
+function handleResolve(jobItem) {
+  console.log(jobItem.id);
 }
 
 function handleFail(err) {
@@ -169,7 +164,7 @@ function handleFail(err) {
 }
 ```
 
-Create multiple jobs:
+#### Create Multiple Jobs
 
 ```js
 var createPromises = [];
