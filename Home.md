@@ -4,8 +4,11 @@
 
 * [[Create Jobs]]
 * [[Process Jobs]]
-* [[Configuring Kickq]]
+* [[Configure Kickq]]
 
 ## Utilities and Helpers
 
+* [[The Kickq Job Item]]
+* [[All Kickq Methods and Properties]]
 * [[Kickq Metrics]]
+
