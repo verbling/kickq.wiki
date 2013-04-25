@@ -1,119 +1,122 @@
-## Configuration
-```js
-var kickq = require('kickq');
 
+## kickq.config(key, value)
+
+The `kickq.config()` method acceps an Object with key value pairs or a key value pair.
+
+
+```js
+
+// accepts an object with key/value pairs.
 kickq.config({
   redisNamespace: 'kickq'
 });
 
+// accepts a key/value pair.
 kickq.config('redisNamespace', 'kickq');
-
-// can add config parameters run-time
-kickq.config(anotherConfigObject);
 
 // reset all config params, return to original state.
 kickq.reset();
 
 ```
 
-### Configuration Options
+## Configuration Options
 
-#### Option :: `redisPort`
+### Option :: `redisPort`
 
 **Type**: `number` **Default**: `6389`
 
 Define a different port for redis.
 
-#### Option :: `redisHost`
+### Option :: `redisHost`
 
 **Type**: `string` **Default**: `"127.0.0.1"`
 
 Define a different host for redis.
 
-#### Option :: `redisPassword`
+### Option :: `redisPassword`
 
 **Type**: `string | null` **Default**: `null`
 
 Set a redis password if you have one.
 
-#### Option :: `redisOptions`
+### Option :: `redisOptions`
 
 **Type**: `Object | null` **Default**: `null`
 
 More specific options for the redis client [as defined in the redis package docs](https://github.com/mranney/node_redis#rediscreateclientport-host-options).
 
 
-#### Option :: `redisNamespace`
+### Option :: `redisNamespace`
 
 **Type**: `string` **Default**: `"kickq"`
 
 Define the master key namespace for redis, that kickq will use to store data.
 
-#### Option :: `debug`
+### Option :: `debug`
 
 **Type**: `boolean` **Default**: `false`
 
 Will enable logging to console and log all messages generated.
 
-#### Option :: `purgeJobs`
+### Option :: `purgeJobs`
 
 **Type**: `boolean` **Default**: `true`
 
 Forever delete finished job items.
 
-#### Option :: `purgeTimeout`
+### Option :: `purgeTimeout`
 
 **Type**: `number` **Default**: `86400000` (milliseconds, default is 1 day)
 
 When a job completes it moves to the purge queue. This timeout defines the time to wait before actually deleting the job record from redis.
 
-#### Option :: `processTimeout`
+### Option :: `processTimeout`
 **Type**: `number` **Default**: `10000` (milliseconds) **✓ per job option**
 
 The global timeout for processing tasks, in milliseconds.
 
-#### Option :: `delay`
+### Option :: `delay`
 **Type**: `?number` **default** `null` **✓ per job option**
 
 Delay queuing for processing of jobs.
 
-#### Option :: `ghostRetry`
+### Option :: `ghostRetry`
 **Type**: `boolean` **default** `true` **✓ per job option**
 
 A job gets ghosted when the process function does not invoke the callback or return a promise, triggering the `processTimeout` limit.
 
-#### Option :: `ghostTimes`
+### Option :: `ghostTimes`
 **Type**: `number` **default** `1` **✓ per job option**
 
 How many times to retry processing a ghost job.
 
-#### Option :: `ghostInterval`
+### Option :: `ghostInterval`
 **Type**: `number` **default** `1800000` (ms, half an hour) **✓ per job option**
 
 A job gets ghosted when the process function does not invoke the callback or return a promise, triggering the `processTimeout` limit.
 
 
-#### Option :: `hotjob`
+### Option :: `hotjob`
 **Type**: `boolean` **default** `false` **✓ per job option**
 
 Tombstoning allows for *run-time* invocation of the new job. The job creator has a chance to wait for the completion of the new job within the timeout defined.
 
-#### Option :: `hotjobTimeout`
+### Option :: `hotjobTimeout`
 **Type**: `number` **default** `10000` (milliseconds) **✓ per job option**
 
 Time to wait for a job to get processed before hotjob callbacks timeout, in milliseconds.
 
-#### Option :: `retry`
+### Option :: `retry`
 **Type**: `boolean` **default** `false` **✓ per job option**
 
 Allow for a failed job to retry execution.
 
-#### Option :: `retryTimes`
+### Option :: `retryTimes`
 **Type**: `number` **default** `3` **✓ per job option**
 
 How many times to retry before finally giving up
 
-#### Option :: `retryInterval`
+### Option :: `retryInterval`
 **Type**: `number` **default** `180000` (ms, half an hour) **✓ per job option**
 
 How long to wait before retrying in milliseconds.
@@ -121,7 +124,7 @@ How long to wait before retrying in milliseconds.
 TODO: accept a function as value, which returns a number.
 
 
-#### Option :: `jobFlags`
+### Option :: `jobFlags`
 
 **Type**: `Object` **Default**: None
 
@@ -144,22 +147,22 @@ kickq.config({
 
 ### Scheduler Options
 
-#### Option :: `schedulerOn`
+### Option :: `schedulerOn`
 **Type**: `boolean` **Default**: `true`
 
 If this worker will also launch the scheduler loop.
 
-#### Option :: `schedulerInterval`
+### Option :: `schedulerInterval`
 **Type**: `number` **Default**: `1000` milliseconds
 
 The interval the scheduler will check for jobs that need to be queued.
 
-#### Option :: `schedulerFuzz`
+### Option :: `schedulerFuzz`
 **Type**: `number` **Default**: `300` milliseconds
 
 The fuzz factor is to create some randomness in the interval so multiple workers will have a chance to spread out evenly. An interval of 1000 with a fuzzy factor of 300 means that the actual interval for scheduler checks will be anywhere between 700 and 1,300 milliseconds.
 
-#### Option :: `schedulerLookAhead`
+### Option :: `schedulerLookAhead`
 **Type**: `number` **Default**: `1500` milliseconds
 
 When actually performing a db query, how far ahead to look for jobs that need to be moved to the process queue. Rule of thumb = `(schedulerInterval + schedulerFuzz) * ~15%`.
@@ -182,7 +185,7 @@ All levels are exposed as an enum by `kickq.LogLevel`:
   kickq.LogLevel.FINEST   =  100;
 ```
 
-#### Option :: `loggerConsole`
+### Option :: `loggerConsole`
 **Type**: `boolean` **Default**: `false`
 
 Log to console too, uses the `loggerLevel`.
