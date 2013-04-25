@@ -41,6 +41,8 @@ Forever delete finished job items.
 
 When a job completes it is scheduled for purging. This timeout defines the time to wait before actually deleting the job record from redis.
 
+----
+
 ### Redis Configuration
 
 #### Option :: `redisPort`
@@ -197,7 +199,7 @@ All levels are exposed as an enum by `kickq.LogLevel`:
   kickq.LogLevel.FINEST   =  100;
 ```
 
-Read more about the [Kickq Logger Facilities][logger]. Logging can be configured with the following options:
+Read more about the [Kickq Logger Facility][logger]. Logging can be configured with the following options:
 
 #### Option :: `loggerConsole`
 **Type**: `boolean` **Default**: `false`
