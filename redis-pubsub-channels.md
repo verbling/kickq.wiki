@@ -40,3 +40,18 @@ Publishes each time a job processing fails. Emits the public job item object.
 ```
 kickq:fail:[Job Name]
 ```
+
+## kickq:delete
+
+**Type**: `String` **Message**: JSON Delete Item (see bellow)
+
+Publishes when a job item has been permanently deleted from the database. The `message` after deserialization using `JSON.parse()` will have this structure:
+
+```js
+{
+  id: '1', // the Job's id
+  queue: 'job name', // the Job's name used in "create()"
+  jobItem: { /* the job item */ }, // The Job Item Object
+  status: true // if the delete operation was a success (redis reported ok)
+}
+```
