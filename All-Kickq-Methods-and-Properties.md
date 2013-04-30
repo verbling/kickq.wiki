@@ -1,6 +1,4 @@
 
-> Kickq exposes a little bit more than documented but that is on purpose, do not rely on anything that is not documented.
-
 ## All Available Methods
 
 ### kickq.config()
@@ -10,9 +8,10 @@ Configures Kickq.
 * **Arg0** *key* {string | Object} Key or object with key/value pairs.
 * **Arg1** *optValue* {*=} If *key* is of type string then define a value.
 
-Full documentation at [Configure Kickq][[configure-job] page.
-
 * **returns** {undefined} nothing.
+
+Full documentation at [Configure Kickq][configure-job] page.
+
 
 ### kickq.create()
 
@@ -84,6 +83,9 @@ kickq.get('540').then(getResponse, getError);
 ### kickq.LogLevel
 ### kickq.states.*
 ### kickq.version
+
+> Kickq exposes a little bit more than documented, please do not rely on undocumented methods and properties.
+
 
 [configure-job]: Configure-Kickq "Configure Kickq"
 [create-job]: Create-Jobs "Create Jobs using Kickq"
