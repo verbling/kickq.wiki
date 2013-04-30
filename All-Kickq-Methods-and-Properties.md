@@ -3,16 +3,16 @@
 
 * [Methods](#all-available-methods)
   * [kickq.create](All-Kickq-Methods-and-Properties#kickqcreate)
-  * [kickq.delete](#kickqdelete)
-  * [kickq.get](#kickqget)
-  * [kickq.metrics.*](#kickqmetrics)
-  * [kickq.process](#kickqprocess)
-  * [kickq.reset](#kickqreset)
+  * [kickq.delete](All-Kickq-Methods-and-Properties#kickqdelete)
+  * [kickq.get](All-Kickq-Methods-and-Properties#kickqget)
+  * [kickq.metrics.*](All-Kickq-Methods-and-Properties#kickqmetrics)
+  * [kickq.process](All-Kickq-Methods-and-Properties#kickqprocess)
+  * [kickq.reset](All-Kickq-Methods-and-Properties#kickqreset)
 * [Properties](#all-available-properties)
-  * [kickq.Error.*](#kickqerror)
-  * [kickq.logg](#kickqlogg)
-  * [kickq.LogLevel](#kickqloglevel)
-  * [kickq.states.*](#kickqstates)
+  * [kickq.Error.*](All-Kickq-Methods-and-Properties#kickqerror)
+  * [kickq.logg](All-Kickq-Methods-and-Properties#kickqlogg)
+  * [kickq.LogLevel](All-Kickq-Methods-and-Properties#kickqloglevel)
+  * [kickq.states.*](All-Kickq-Methods-and-Properties#kickqstates)
 
 ## All Available Methods
 
