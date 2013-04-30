@@ -2,17 +2,17 @@
 ## Table of Contents
 
 * [Methods](#all-available-methods)
-  * [kickq.create](#kickq-create)
-  * [kickq.delete](#kickq-delete)
-  * [kickq.get](#kickq-get)
-  * [kickq.metrics.*](#kickq-metrics)
-  * [kickq.process](#kickq-process)
-  * [kickq.reset](#kickq-reset)
+  * [kickq.create](#kickqcreate)
+  * [kickq.delete](#kickqdelete)
+  * [kickq.get](#kickqget)
+  * [kickq.metrics.*](#kickqmetrics)
+  * [kickq.process](#kickqprocess)
+  * [kickq.reset](#kickqreset)
 * [Properties](#all-available-properties)
-  * [kickq.Error.*](#kickq-error)
-  * [kickq.logg](#kickq-logg)
-  * [kickq.LogLevel](#kickq-loglevel)
-  * [kickq.states.*](#kickq-states)
+  * [kickq.Error.*](#kickqerror)
+  * [kickq.logg](#kickqlogg)
+  * [kickq.LogLevel](#kickqloglevel)
+  * [kickq.states.*](#kickqstates)
 
 ## All Available Methods
 
