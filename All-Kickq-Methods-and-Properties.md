@@ -6,7 +6,7 @@
 Configures Kickq, set a key or object with key/value pairs as the first argument.
 
 ```js
-kickq.config('retry', true);
+kickq.config(key [, value]);
 ```
 
 Full documentation at [Configure Kickq][configure-job] page.
