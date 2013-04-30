@@ -6,14 +6,19 @@
 Configures Kickq, set a key or object with key/value pairs as the first argument.
 
 ```js
-kickq.config(key [, value]);
+kickq.config(key [, value])
 ```
 
 Full documentation at [Configure Kickq][configure-job] page.
 
 ### kickq.create()
 
-Creates a new job.
+Creates a new job. The only required argument is the `jobName`.
+
+```js
+kickq.create(jobName [, data] [, options] [, callback])
+```
+
 
 * **Arg0** *jobName* {string} The Job Name will effectively create a queue where all the created jobs line up. The Job Name will be used to create keys in redis and files in logs, spaces are ok, be sensible about the value of this argument.
 * **Arg1** *optData* {*=} Any type of arbitrary information can be passed on each new job that is created. The `optData` argument can by of any type that can survive *JSON* serialization.
