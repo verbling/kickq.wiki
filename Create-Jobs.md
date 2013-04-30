@@ -186,6 +186,6 @@ when.all(createPromises).then(function(jobs){
 
 [promises]: http://promises-aplus.github.io/promises-spec/ "Promises/A+ specification"
 [when]: https://github.com/cujojs/when#readme "when.js"
-[configure-job]: Configure-Kickq
+[configure-job]: Configure-Kickq "Configure Kickq"
 [Kickq Errors]: Kickq-Errors
 [jobitem]: The-Kickq-Job-Item "The Kickq Job Item Object"
