@@ -227,7 +227,7 @@ Save the log to syslog.
 #### Option :: `loggerFile`
 **Type**: `boolean` **Default**: `false`
 
-Save the log to file. By default **warning** or **severe** level messages are saved, use the `loggerFileLevel` to set the verbocity.
+Save the log to file. By default **warning** or **severe** level messages are saved, use the `loggerFileLevel` to set the verbosity.
 
 #### Option :: `loggerFilename`
 **Type**: `string` **Default**: `"./log/kickq.log"`
