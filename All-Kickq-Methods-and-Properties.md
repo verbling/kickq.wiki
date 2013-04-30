@@ -16,16 +16,8 @@ Full documentation at [Configure Kickq][configure-job] page.
 Creates a new job. The only required argument is the `jobName`.
 
 ```js
-kickq.create(jobName [, data] [, options] [, callback])
+var promise = kickq.create(jobName [, data] [, options] [, callback])
 ```
-
-
-* **Arg0** *jobName* {string} The Job Name will effectively create a queue where all the created jobs line up. The Job Name will be used to create keys in redis and files in logs, spaces are ok, be sensible about the value of this argument.
-* **Arg1** *optData* {*=} Any type of arbitrary information can be passed on each new job that is created. The `optData` argument can by of any type that can survive *JSON* serialization.
-* **Arg2** *optOptions* {Object=} A key/value Object literal containing Job specific options. All the available configuration options can be found in the [Configuring Kickq][configure-job] page. All Job related configuration options can be edited either using the `kickq.config()` method or directly on each job creation.
-* **Arg3** *optCallback* {Function(err, jobItem)}
-
-* **returns** {when.Promise} A promise.
 
 Full documentation at [Creating Jobs with Kickq][create-job]
 
@@ -37,15 +29,11 @@ Delete a Job permanently.
 
 ### kickq.get()
 
-Get a specific [Job Item][job-item].
+Get a specific [Job Item][job-item]. The `get` function can be consumed either by using a callback or the returned promise.
 
-* **Arg0** *jobId* {string} The job id.
-* **Arg1** *optCb* {Function(err, jobItem)=} Optionally define a callback.
-* **Arg2** *optSelf* {Object} Context for the callback.
-
-* **returns** {when.Promise} A promise.
-
-The `get` function can be consumed either by using a callback or the returned promise.
+```js
+var promise = kickq.get(jobId [, callback])
+```
 
 example using callback:
 ```js
