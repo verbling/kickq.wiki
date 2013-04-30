@@ -43,19 +43,19 @@ These queues are used to maintain FIFO processing of jobs on a per *Job Name* ba
 An index of job items by creation time.
 
 ## kickq:state:[state]
-**Type**: `Set` **member**: [job id]
+**Type**: `Set` **member**: [ job id ]
 
 An index of job items by state. Each state contains a set of job ids.
 
 
 ## kickq:scheduled
 
-**Type**: `Sorted Set` **score**: `timestamp` Scheduled time **member**: [job id]
+**Type**: `Sorted Set` **score**: `timestamp` Scheduled time **member**: [ job id ]
 
 All delayed, ghost and scheduled jobs will be stored in this key. The range of the set will be a js timestamp. This timestamp will represent the time this job has to move to the process queue.
 
 ## kickq:scheduled-purge
 
-**Type**: `Sorted Set` **score**: `timestamp` Scheduled time **member**: [job id]
+**Type**: `Sorted Set` **score**: `timestamp` Scheduled time **member**: [ job id ]
 
 Where jobs go to die. All finished jobs line up here for purging.
