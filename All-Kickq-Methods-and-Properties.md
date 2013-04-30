@@ -3,15 +3,13 @@
 
 ### kickq.config()
 
-Configures Kickq.
+Configures Kickq, set a key or object with key/value pairs as the first argument.
 
-* **Arg0** *key* {string | Object} Key or object with key/value pairs.
-* **Arg1** *optValue* {*=} If *key* is of type string then define a value.
-
-* **returns** {undefined} nothing.
+```js
+kickq.config('retry', true);
+```
 
 Full documentation at [Configure Kickq][configure-job] page.
-
 
 ### kickq.create()
 
@@ -84,7 +82,7 @@ kickq.get('540').then(getResponse, getError);
 ### kickq.states.*
 ### kickq.version
 
-> Kickq exposes a little bit more than documented, please do not rely on undocumented methods and properties.
+> Kickq exposes a little bit more than documented, please do not rely on undocumented methods or properties.
 
 
 [configure-job]: Configure-Kickq "Configure Kickq"
