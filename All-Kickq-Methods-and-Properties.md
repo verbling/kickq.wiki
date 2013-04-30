@@ -1,4 +1,19 @@
 
+## Table of Contents
+
+* [Methods][#all-available-methods]
+  * [kickq.create][#kickq-create]
+  * [kickq.delete][#kickq-delete]
+  * [kickq.get][#kickq-get]
+  * [kickq.metrics.*][#kickq-metrics]
+  * [kickq.process][#kickq-process]
+  * [kickq.reset][#kickq-reset]
+* [Properties][#all-available-properties]
+  * [kickq.Error.*][#kickq-error]
+  * [kickq.logg][#kickq-logg]
+  * [kickq.LogLevel][#kickq-loglevel]
+  * [kickq.states.*][#kickq-states]
+
 ## All Available Methods
 
 ### kickq.config()
