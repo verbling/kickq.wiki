@@ -45,7 +45,7 @@ An index of job items by creation time.
 ## kickq:state:[state]
 **Type**: `Set` **member**: [ job id ]
 
-An index of job items by state. Each state contains a set of job ids.
+An index of job items by [state](https://github.com/verbling/kickq/wiki/All-Kickq-Methods-and-Properties#the-job-states). Each state contains a set of job ids.
 
 
 ## kickq:scheduled
