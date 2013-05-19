@@ -1,7 +1,7 @@
-
 ## Table of Contents
 
 * [Methods](#all-available-methods)
+  * [kickq.config](All-Kickq-Methods-and-Properties#kickqconfig)
   * [kickq.create](All-Kickq-Methods-and-Properties#kickqcreate)
   * [kickq.delete](All-Kickq-Methods-and-Properties#kickqdelete)
   * [kickq.get](All-Kickq-Methods-and-Properties#kickqget)
