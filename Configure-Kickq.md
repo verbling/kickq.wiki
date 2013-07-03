@@ -162,7 +162,7 @@ TODO: accept a function as value, which returns a number.
 
 Whenever you invoke the `kickq.process()` method Kickq will launch the Scheduler. The scheduler is only launched once on the first `kickq.process()` invocation. The Scheduler's job is to poll the redis server for jobs whose scheduled processing time is nearing the present time.
 
-The scheduler takes care of randomizing the poll interval so that multiple workers will not get easily synchronized when polling. You can choose to disable the scheduler or configure it using the folllowing options:
+The scheduler takes care of randomizing the poll interval so that multiple workers will not get easily synchronized whe n polling. You can choose to disable the scheduler or configure it using the folllowing options:
 
 #### Option :: `schedulerOn`
 **Type**: `boolean` **Default**: `true`
