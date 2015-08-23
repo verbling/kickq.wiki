@@ -51,7 +51,7 @@ This is the breakout:
 
       // same as job.state except states: 'new', 'delayed', 'retry'
       state: 'processing',
-      errorMessage: null // {?string} Error message of processing item.
+      error: null // {?Error} Error message of processing item originating from consumer.
     }
   ]
 }
