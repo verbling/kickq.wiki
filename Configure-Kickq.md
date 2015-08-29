@@ -110,9 +110,9 @@ All the following options can be set in the *global* context or per Job Name usi
 The global timeout for processing tasks, in milliseconds.
 
 #### Option :: `delay`
-**Type**: `?number` **default** `null` **✓ per job option**
+**Type**: `?number` (milliseconds) **default** `null` **✓ per job option**
 
-Delay queuing for processing of jobs.
+Using a delay will add the job to the scheduler for future execution as defined by the delay, expressed in milliseconds.
 
 #### Option :: `ghostRetry`
 **Type**: `boolean` **default** `true` **✓ per job option**
