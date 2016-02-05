@@ -219,11 +219,6 @@ The minimum Logging Level messages that kickq will emit. The `debug` option over
 kickq.config('loggerLevel', kickq.LogLevel.INFO);
 ```
 
-#### Option :: `loggerSyslog`
-**Type**: `boolean` **Default**: `true`
-
-Save the log to syslog.
-
 #### Option :: `loggerFile`
 **Type**: `boolean` **Default**: `false`
 
